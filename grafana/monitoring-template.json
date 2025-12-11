@@ -1,0 +1,141 @@
+{
+  "id": null,
+  "title": "Spring Boot Monitoring - zipkin",
+  "schemaVersion": 36,
+  "version": 1,
+  "timezone": "browser",
+  "editable": true,
+  "folderId": 0,
+  "refresh": "5s",
+  "style": "dark",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Uptime",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 0, "y": 0, "w": 4, "h": 3 },
+      "targets": [
+        {
+          "expr": "process_uptime_seconds",
+          "legendFormat": "uptime"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "CPU Usage",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 4, "y": 0, "w": 4, "h": 3 },
+      "targets": [
+        {
+          "expr": "process_cpu_usage",
+          "legendFormat": "cpu"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Heap Used (MB)",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 8, "y": 0, "w": 4, "h": 3 },
+      "targets": [
+        {
+          "expr": "jvm_memory_used_bytes{area=\"heap\"} / 1024 / 1024",
+          "legendFormat": "heap used"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP Requests Rate (/s)",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 0, "y": 3, "w": 12, "h": 6 },
+      "targets": [
+        {
+          "expr": "rate(http_server_requests_seconds_count[1m])",
+          "legendFormat": "{{method}} {{uri}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP 4xx / 5xx Errors",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 0, "y": 9, "w": 12, "h": 6 },
+      "targets": [
+        {
+          "expr": "rate(http_server_requests_seconds_count{status=~\"4..\"}[1m])",
+          "legendFormat": "4xx"
+        },
+        {
+          "expr": "rate(http_server_requests_seconds_count{status=~\"5..\"}[1m])",
+          "legendFormat": "5xx"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Latency p95",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 0, "y": 15, "w": 12, "h": 6 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[1m])) by (le, method, uri))",
+          "legendFormat": "{{method}} {{uri}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "JVM Heap Usage",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 0, "y": 21, "w": 12, "h": 6 },
+      "targets": [
+        {
+          "expr": "jvm_memory_used_bytes{area=\"heap\"}",
+          "legendFormat": "heap used"
+        },
+        {
+          "expr": "jvm_memory_committed_bytes{area=\"heap\"}",
+          "legendFormat": "committed"
+        },
+        {
+          "expr": "jvm_memory_max_bytes{area=\"heap\"}",
+          "legendFormat": "max"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Threads",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 0, "y": 27, "w": 12, "h": 6 },
+      "targets": [
+        {
+          "expr": "jvm_threads_live_threads",
+          "legendFormat": "live"
+        },
+        {
+          "expr": "jvm_threads_peak_threads",
+          "legendFormat": "peak"
+        },
+        {
+          "expr": "jvm_threads_daemon_threads",
+          "legendFormat": "daemon"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "GC Time",
+      "datasource": "Prometheus",
+      "gridPos": { "x": 0, "y": 33, "w": 12, "h": 6 },
+      "targets": [
+        {
+          "expr": "rate(jvm_gc_pause_seconds_sum[5m])",
+          "legendFormat": "gc pause"
+        }
+      ]
+    }
+  ]
+}
